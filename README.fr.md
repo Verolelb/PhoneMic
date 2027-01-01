@@ -1,0 +1,94 @@
+# PhoneMic — votre téléphone devient le micro de votre PC
+
+Comme WO Mic, mais sans configuration : le téléphone trouve le PC tout seul sur le Wi-Fi
+et envoie le micro en 48 kHz / 16 bits mono (768 kbit/s) avec une latence faible (~100 à 150 ms).
+
+## Ce qui est prêt (dossier `dist/`)
+
+| Fichier | Rôle |
+|---|---|
+| `PhoneMicSetup.exe` | Installeur Windows : copie l'app, active le démarrage avec Windows, installe le micro virtuel VB-Cable, crée les raccourcis |
+| `PhoneMic.exe` | Application PC (zone de notification) : attend le téléphone et joue le son vers le micro virtuel |
+| `PhoneMic-Android.apk` | Application Android (Android 8 et plus) |
+
+## Installation
+
+### 1. Sur le PC
+
+Double-cliquez sur `dist/PhoneMicSetup.exe` puis sur **Installer**.
+Une fenêtre Windows (UAC) demande les droits administrateur : elle sert à installer
+le pilote audio gratuit **VB-Cable** (vb-audio.com), qui crée le micro virtuel.
+
+Une fois installé, Windows voit un nouveau micro : **CABLE Output (VB-Audio Virtual Cable)**.
+Choisissez-le dans Discord, Zoom, OBS, Teams, vos jeux, etc.
+
+PhoneMic démarre à chaque ouverture de session et reste dans la zone de notification.
+
+### 2. Sur le téléphone
+
+1. Copiez `dist/PhoneMic-Android.apk` sur le téléphone (câble USB, Drive, etc.).
+2. Ouvrez-le et autorisez l'installation depuis cette source.
+3. Ouvrez **PhoneMic**.
+4. Autorisez le micro (et les notifications).
+5. Activez **Connexion automatique**.
+6. Recommandé : appuyez sur **Autoriser le fonctionnement en arrière-plan** (économie de batterie).
+
+## Utilisation au quotidien
+
+- Le PC est allumé et PhoneMic tourne en arrière-plan : rien à faire.
+- Vous rentrez chez vous, le téléphone se connecte au Wi-Fi de la maison :
+  l'application trouve le PC (balise réseau), se connecte et envoie le micro **sans aucune action**.
+- Vous quittez la maison : la connexion se coupe, le téléphone se remet en recherche.
+  À votre retour, il se reconnecte seul.
+- La notification sur le téléphone affiche « Connecté à NOMDUPC » puis « Micro actif ».
+
+## Réglages utiles
+
+- **Téléphone → Micro brut (haute qualité)** : désactivé = mode voix avec réduction de bruit ;
+  activé = son brut du micro, sans traitement.
+- **PC → liste « Sortie audio »** : permet de choisir un autre périphérique que `CABLE Input`.
+- **PC → case « Lancer au démarrage de Windows »**.
+
+## Limites à connaître
+
+- Le téléphone et le PC doivent être sur le même Wi-Fi (réseau domestique, sans isolation des clients).
+- Le Wi-Fi du téléphone doit rester allumé. Android ne permet pas à une app de le rallumer seule.
+- Sur Android 14 et plus, le système peut refuser un démarrage du micro lancé automatiquement
+  après un redémarrage du téléphone. Il suffit d'ouvrir l'application une fois : la connexion
+  automatique reste active ensuite tant que le service tourne.
+- Certains téléphones (Xiaomi, Huawei, Samsung…) coupent les services en arrière-plan :
+  utilisez le bouton « Autoriser le fonctionnement en arrière-plan » et, si besoin,
+  déverrouillez PhoneMic dans les réglages de batterie du constructeur.
+- Pare-feu Windows : au premier lancement, autorisez PhoneMic pour les réseaux privés
+  (ports TCP 47811 et UDP 47812).
+
+## Technique
+
+- Découverte : UDP 47812, le PC diffuse `PHONEMIC|1|<port>|<nom>` toutes les secondes ;
+  le téléphone envoie une sonde `PHONEMIC_PROBE` et reçoit une réponse immédiate.
+- Audio : TCP 47811. En-tête `PMIC` + version + fréquence + canaux + bits, puis trames
+  `[longueur 4 octets LE][PCM 16 bits]` de 20 ms.
+- PC : .NET 11 WinForms + NAudio (WASAPI partagé, conversion automatique de format).
+- Téléphone : Java pur, aucun composant externe, `AudioRecord` (MIC ou VOICE_RECOGNITION),
+  service de premier plan, redémarrage auto après boot.
+
+## Reconstruire
+
+PC (nécessite le SDK .NET 11) :
+
+```bash
+cd pc
+dotnet publish PhoneMic/PhoneMic.csproj -c Release -r win-x64 --self-contained true \
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o ../dist
+dotnet publish PhoneMic.Setup/PhoneMic.Setup.csproj -c Release -r win-x64 --self-contained true \
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o ../dist
+```
+
+Android (nécessite un JDK 21 et le SDK Android, plateforme 35 + build-tools 35.0.0) :
+
+```bash
+PM_TOOLS=/chemin/vers/outils bash android/build-apk.sh   # outils/jdk et outils/sdk
+```
+
+Sources : `pc/PhoneMic` (app), `pc/PhoneMic.Setup` (installeur), `pc/Shared` (protocole et VB-Cable),
+`android/app/src/main` (app Android).

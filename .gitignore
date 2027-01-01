@@ -1,0 +1,16 @@
+# Build outputs
+pc/**/bin/
+pc/**/obj/
+android/build/
+*.user
+*.suo
+.vs/
+
+# Large Windows executables (build them from source, see README)
+*.exe
+*.pdb
+*.idsig
+
+# Local tools
+.cloud-attachments/
+.freebuff/

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:paddingTop="28dp"
+        android:paddingBottom="28dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PhoneMic"
+            android:textColor="@color/text"
+            android:textSize="30sp"
+            android:fontFamily="sans-serif-medium" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Votre téléphone devient le micro de votre PC."
+            android:textColor="@color/dim"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Désactivé"
+                android:textColor="@color/text"
+                android:textSize="20sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:id="@+id/tvDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Activez « Connexion automatique »."
+                android:textColor="@color/dim"
+                android:textSize="14sp" />
+
+            <com.phonemic.app.VuMeterView
+                android:id="@+id/vuMeter"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="14dp" />
+        </LinearLayout>
+
+        <Switch
+            android:id="@+id/swAuto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Connexion automatique"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Le téléphone cherche le PC tout seul sur le Wi-Fi. Dès que vous rentrez, le micro se branche sans rien toucher."
+            android:textColor="@color/dim"
+            android:textSize="13sp" />
+
+        <Switch
+            android:id="@+id/swRaw"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Micro brut (haute qualité)"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Désactivé : mode voix, avec réduction de bruit. Activé : son du micro sans traitement. Le changement s'applique à la prochaine connexion."
+            android:textColor="@color/dim"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnBattery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Autoriser le fonctionnement en arrière-plan"
+            android:textColor="@color/text"
+            android:backgroundTint="@color/card" />
+
+        <Button
+            android:id="@+id/btnKofi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="☕  Buy Me a Coffee"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:backgroundTint="#FF5E5B" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:lineSpacingExtra="3dp"
+            android:text="Sur le PC :\n1. Installez PhoneMic. Il démarre avec Windows et reste prêt.\n2. Choisissez « CABLE Output (VB-Audio Virtual Cable) » comme micro dans Discord, Zoom, OBS, vos jeux…\n\nSur le téléphone :\n1. Activez « Connexion automatique » et autorisez le micro.\n2. Laissez le Wi-Fi allumé.\n\nLe PC et le téléphone doivent être sur le même Wi-Fi."
+            android:textColor="@color/dim"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>
