@@ -4,6 +4,8 @@
 
 [![Ko-fi](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ko--fi.com%2FY1S32DARR7-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/Y1S32DARR7)
 
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+
 PhoneMic works like WO Mic, but with no setup: the phone finds the PC by itself on the Wi-Fi
 and streams the microphone at 48 kHz / 16-bit mono (768 kbit/s) with low latency (~100–150 ms).
 
@@ -107,6 +109,12 @@ Sources: `pc/PhoneMic` (app), `pc/PhoneMic.Setup` (installer), `pc/Shared` (prot
 `android/app/src/main` (Android app).
 
 French README: [README.fr.md](README.fr.md)
+
+## License
+
+PhoneMic is free software under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
+You can use, modify and share it. If you share it or a modified version, you must
+share the source code too, under the same license.
 
 ## Support
 

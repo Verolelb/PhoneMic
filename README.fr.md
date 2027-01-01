@@ -92,3 +92,11 @@ PM_TOOLS=/chemin/vers/outils bash android/build-apk.sh   # outils/jdk et outils/
 
 Sources : `pc/PhoneMic` (app), `pc/PhoneMic.Setup` (installeur), `pc/Shared` (protocole et VB-Cable),
 `android/app/src/main` (app Android).
+
+## Licence
+
+PhoneMic est un logiciel libre sous **GNU General Public License v3.0** — voir [LICENSE](LICENSE).
+Vous pouvez l'utiliser, le modifier et le partager. Si vous partagez l'application ou une version
+modifiée, vous devez aussi partager le code source, sous la même licence.
+
+Si le projet vous aide, vous pouvez m'offrir un café : https://ko-fi.com/Y1S32DARR7
