@@ -10,6 +10,16 @@ and streams the microphone at 48 kHz / 16-bit mono (768 kbit/s) with low latency
 
 If you like it, you can buy me a coffee: **https://ko-fi.com/Y1S32DARR7**
 
+## Screenshots
+
+**Windows app**
+
+![PhoneMic on Windows](docs/screenshot-pc.png)
+
+**Android app**
+
+![PhoneMic on Android](docs/screenshot-android.png)
+
 ## What you get (`dist/`)
 
 | File | Role |

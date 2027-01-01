@@ -3,6 +3,16 @@
 Comme WO Mic, mais sans configuration : le téléphone trouve le PC tout seul sur le Wi-Fi
 et envoie le micro en 48 kHz / 16 bits mono (768 kbit/s) avec une latence faible (~100 à 150 ms).
 
+## Aperçu
+
+**Application Windows**
+
+![PhoneMic sur Windows](docs/screenshot-pc.png)
+
+**Application Android**
+
+![PhoneMic sur Android](docs/screenshot-android.png)
+
 ## Ce qui est prêt (dossier `dist/`)
 
 | Fichier | Rôle |
