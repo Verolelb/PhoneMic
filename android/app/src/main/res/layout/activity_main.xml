@@ -26,7 +26,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Votre téléphone devient le micro de votre PC."
+            android:text="@string/subtitle"
             android:textColor="@color/dim"
             android:textSize="15sp" />
 
@@ -42,7 +42,7 @@
                 android:id="@+id/tvStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Désactivé"
+                android:text="@string/status_off"
                 android:textColor="@color/text"
                 android:textSize="20sp"
                 android:fontFamily="sans-serif-medium" />
@@ -52,7 +52,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Activez « Connexion automatique »."
+                android:text="@string/detail_off"
                 android:textColor="@color/dim"
                 android:textSize="14sp" />
 
@@ -68,7 +68,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Connexion automatique"
+            android:text="@string/sw_auto"
             android:textColor="@color/text"
             android:textSize="16sp" />
 
@@ -76,7 +76,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="Le téléphone cherche le PC tout seul sur le Wi-Fi. Dès que vous rentrez, le micro se branche sans rien toucher."
+            android:text="@string/sw_auto_desc"
             android:textColor="@color/dim"
             android:textSize="13sp" />
 
@@ -85,7 +85,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="Micro brut (haute qualité)"
+            android:text="@string/sw_raw"
             android:textColor="@color/text"
             android:textSize="16sp" />
 
@@ -93,7 +93,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="Désactivé : mode voix, avec réduction de bruit. Activé : son du micro sans traitement. Le changement s'applique à la prochaine connexion."
+            android:text="@string/sw_raw_desc"
             android:textColor="@color/dim"
             android:textSize="13sp" />
 
@@ -102,7 +102,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
-            android:text="Autoriser le fonctionnement en arrière-plan"
+            android:text="@string/btn_battery"
             android:textColor="@color/text"
             android:backgroundTint="@color/card" />
 
@@ -111,7 +111,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="☕  Buy Me a Coffee"
+            android:text="@string/btn_kofi"
             android:textColor="#FFFFFF"
             android:textStyle="bold"
             android:backgroundTint="#FF5E5B" />
@@ -121,7 +121,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
             android:lineSpacingExtra="3dp"
-            android:text="Sur le PC :\n1. Installez PhoneMic. Il démarre avec Windows et reste prêt.\n2. Choisissez « CABLE Output (VB-Audio Virtual Cable) » comme micro dans Discord, Zoom, OBS, vos jeux…\n\nSur le téléphone :\n1. Activez « Connexion automatique » et autorisez le micro.\n2. Laissez le Wi-Fi allumé.\n\nLe PC et le téléphone doivent être sur le même Wi-Fi."
+            android:text="@string/help_text"
             android:textColor="@color/dim"
             android:textSize="13sp" />
     </LinearLayout>

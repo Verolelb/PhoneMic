@@ -21,7 +21,7 @@ internal static class Uninstaller
             }
             catch (Exception ex)
             {
-                if (!quiet) MessageBox.Show("La désinstallation a été annulée : " + ex.Message, "PhoneMic",
+                if (!quiet) MessageBox.Show(Loc.T("La désinstallation a été annulée : ", "The uninstall was cancelled: ") + ex.Message, "PhoneMic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             return;
@@ -30,8 +30,9 @@ internal static class Uninstaller
         if (!quiet)
         {
             var answer = MessageBox.Show(
-                "Désinstaller PhoneMic ?\n\nPhoneMic, ses raccourcis et le micro virtuel installé avec lui seront supprimés.",
-                "Désinstaller PhoneMic", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                Loc.T("Désinstaller PhoneMic ?\n\nPhoneMic, ses raccourcis et le micro virtuel installé avec lui seront supprimés.",
+                      "Uninstall PhoneMic?\n\nPhoneMic, its shortcuts and the virtual microphone installed with it will be removed."),
+                Loc.T("Désinstaller PhoneMic", "Uninstall PhoneMic"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (answer != DialogResult.Yes) return;
         }
 
@@ -132,7 +133,8 @@ internal static class Uninstaller
 
         Log.Info("PhoneMic désinstallé");
         if (!quiet)
-            MessageBox.Show("PhoneMic a été désinstallé.\n\nRedémarrez Windows si le micro virtuel apparaît encore.",
+            MessageBox.Show(Loc.T("PhoneMic a été désinstallé.\n\nRedémarrez Windows si le micro virtuel apparaît encore.",
+                                  "PhoneMic has been uninstalled.\n\nRestart Windows if the virtual microphone still appears."),
                 "PhoneMic", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 }

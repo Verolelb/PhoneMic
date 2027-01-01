@@ -3,6 +3,8 @@
 Comme WO Mic, mais sans configuration : le téléphone trouve le PC tout seul sur le Wi-Fi
 et envoie le micro en 48 kHz / 16 bits mono (768 kbit/s) avec une latence faible (~100 à 150 ms).
 
+L'interface a deux langues : français quand Windows (ou le téléphone) est en français, anglais pour toutes les autres langues. L'application PC, l'installeur et l'application Android détectent la langue tout seuls.
+
 ## Aperçu
 
 **Application Windows**

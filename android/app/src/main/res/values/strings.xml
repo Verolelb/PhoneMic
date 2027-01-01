@@ -1,4 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">PhoneMic</string>
+    <string name="subtitle">Your phone becomes your PC microphone.</string>
+    <string name="status_off">Disabled</string>
+    <string name="detail_off">Turn on “Automatic connection”.</string>
+    <string name="sw_auto">Automatic connection</string>
+    <string name="sw_auto_desc">The phone looks for the PC by itself on Wi-Fi. As soon as you get home, the microphone connects without any action.</string>
+    <string name="sw_raw">Raw microphone (high quality)</string>
+    <string name="sw_raw_desc">Off: voice mode, with noise reduction. On: raw microphone sound, no processing. The change applies at the next connection.</string>
+    <string name="btn_battery">Allow operation in the background</string>
+    <string name="btn_kofi">☕  Buy Me a Coffee</string>
+    <string name="help_text">On the PC:\n1. Install PhoneMic. It starts with Windows and stays ready.\n2. Select “CABLE Output (VB-Audio Virtual Cable)” as microphone in Discord, Zoom, OBS, your games…\n\nOn the phone:\n1. Turn on “Automatic connection” and allow the microphone.\n2. Keep Wi-Fi on.\n\nThe PC and the phone must be on the same Wi-Fi.</string>
+    <string name="starting">Starting…</string>
+    <string name="starting_detail">The automatic connection is starting.</string>
+    <string name="toast_no_mic">PhoneMic cannot work without microphone access.</string>
+    <string name="toast_no_browser">No browser available.</string>
+    <string name="toast_battery_ok">Already allowed: the microphone stays active in the background.</string>
+    <string name="vu_level">Input level</string>
+
+    <string name="notif_channel_desc">Microphone connection state</string>
+    <string name="notif_stop">Stop</string>
+    <string name="notif_search_title">Looking for the PC…</string>
+    <string name="notif_search_text">Waiting for the PC on Wi-Fi</string>
+    <string name="state_search_detail">Put the PC and the phone on the same Wi-Fi.</string>
+    <string name="state_wifi_title">Wi-Fi unavailable</string>
+    <string name="state_wifi_detail">Check that Wi-Fi is on.</string>
+    <string name="state_connecting">Connecting to %1$s…</string>
+    <string name="state_no_perm_title">Microphone permission missing</string>
+    <string name="state_no_perm_detail">Open PhoneMic and allow microphone access.</string>
+    <string name="state_mic_busy_title">Microphone unavailable</string>
+    <string name="state_mic_busy_detail">Another call may be using the microphone.</string>
+    <string name="state_connected">Connected to %1$s</string>
+    <string name="state_connected_prefix">Connected to </string>
+    <string name="state_connected_detail">Microphone active · %1$s kHz</string>
+    <string name="state_connected_detail_bps">Microphone active · %1$s kHz · %2$s kbit/s</string>
+    <string name="state_reconnect_detail">The PC is not reachable. Automatic retry…</string>
 </resources>

@@ -104,7 +104,7 @@ public class VuMeterView extends View {
 
         float ly = top + barH + 13f * density;
         canvas.drawText("−60", 0, ly, dimPaint);
-        canvas.drawText("Niveau d'entrée", barW / 2f - 34f * density, ly, dimPaint);
+        canvas.drawText(getContext().getString(R.string.vu_level), barW / 2f - 34f * density, ly, dimPaint);
         canvas.drawText("0", barW - 7f * density, ly, dimPaint);
     }
 }

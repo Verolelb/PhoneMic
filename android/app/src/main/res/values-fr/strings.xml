@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PhoneMic</string>
+    <string name="subtitle">Votre téléphone devient le micro de votre PC.</string>
+    <string name="status_off">Désactivé</string>
+    <string name="detail_off">Activez « Connexion automatique ».</string>
+    <string name="sw_auto">Connexion automatique</string>
+    <string name="sw_auto_desc">Le téléphone cherche le PC tout seul sur le Wi-Fi. Dès que vous rentrez, le micro se branche sans rien toucher.</string>
+    <string name="sw_raw">Micro brut (haute qualité)</string>
+    <string name="sw_raw_desc">Désactivé : mode voix, avec réduction de bruit. Activé : son du micro sans traitement. Le changement s\'applique à la prochaine connexion.</string>
+    <string name="btn_battery">Autoriser le fonctionnement en arrière-plan</string>
+    <string name="btn_kofi">☕  Buy Me a Coffee</string>
+    <string name="help_text">Sur le PC :\n1. Installez PhoneMic. Il démarre avec Windows et reste prêt.\n2. Choisissez « CABLE Output (VB-Audio Virtual Cable) » comme micro dans Discord, Zoom, OBS, vos jeux…\n\nSur le téléphone :\n1. Activez « Connexion automatique » et autorisez le micro.\n2. Laissez le Wi-Fi allumé.\n\nLe PC et le téléphone doivent être sur le même Wi-Fi.</string>
+    <string name="starting">Démarrage…</string>
+    <string name="starting_detail">La connexion automatique démarre.</string>
+    <string name="toast_no_mic">Sans accès au micro, PhoneMic ne peut pas fonctionner.</string>
+    <string name="toast_no_browser">Navigateur indisponible.</string>
+    <string name="toast_battery_ok">Déjà autorisé : le micro reste actif en arrière-plan.</string>
+    <string name="vu_level">Niveau d\'entrée</string>
+
+    <string name="notif_channel_desc">État de la connexion micro</string>
+    <string name="notif_stop">Arrêter</string>
+    <string name="notif_search_title">Recherche du PC…</string>
+    <string name="notif_search_text">En attente du PC sur le Wi-Fi</string>
+    <string name="state_search_detail">Mettez le PC et le téléphone sur le même Wi-Fi.</string>
+    <string name="state_wifi_title">Wi-Fi indisponible</string>
+    <string name="state_wifi_detail">Vérifiez que le Wi-Fi est activé.</string>
+    <string name="state_connecting">Connexion à %1$s…</string>
+    <string name="state_no_perm_title">Autorisation micro manquante</string>
+    <string name="state_no_perm_detail">Ouvrez PhoneMic et autorisez le micro.</string>
+    <string name="state_mic_busy_title">Micro indisponible</string>
+    <string name="state_mic_busy_detail">Un autre appel utilise peut-être le micro.</string>
+    <string name="state_connected">Connecté à %1$s</string>
+    <string name="state_connected_prefix">Connecté à </string>
+    <string name="state_connected_detail">Micro actif · %1$s kHz</string>
+    <string name="state_connected_detail_bps">Micro actif · %1$s kHz · %2$s kbit/s</string>
+    <string name="state_reconnect_detail">Le PC n\'est pas joignable. Nouvel essai automatique…</string>
+</resources>

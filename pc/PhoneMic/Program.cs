@@ -29,7 +29,7 @@ internal static class Program
         catch (Exception ex)
         {
             Log.Error("Erreur fatale: " + ex);
-            MessageBox.Show("PhoneMic a rencontré une erreur :\n" + ex.Message, "PhoneMic",
+            MessageBox.Show(Loc.T("PhoneMic a rencontré une erreur :\n", "PhoneMic encountered an error:\n") + ex.Message, "PhoneMic",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

@@ -14,6 +14,8 @@ internal sealed class MainForm : Form
     private static readonly Color Warn = Color.FromArgb(245, 158, 11);
     private static readonly Color Kofi = Color.FromArgb(255, 94, 91);
 
+    private static string T(string fr, string en) => Loc.T(fr, en);
+
     private readonly Config _config;
     private readonly AudioOutput _output = new();
     private readonly MicServer _server;
@@ -61,7 +63,8 @@ internal sealed class MainForm : Form
         });
         Controls.Add(new Label
         {
-            Text = "Votre téléphone devient le micro de ce PC, sans fil.", ForeColor = TextDim,
+            Text = T("Votre téléphone devient le micro de ce PC, sans fil.",
+                     "Your phone becomes the microphone of this PC, wirelessly."), ForeColor = TextDim,
             AutoSize = true, Location = new Point(30, 64)
         });
 
@@ -89,7 +92,7 @@ internal sealed class MainForm : Form
         card.Controls.Add(_dot);
         _lblStatus = new Label
         {
-            Text = "Démarrage…", Font = new Font("Segoe UI Semibold", 14f), ForeColor = TextMain,
+            Text = T("Démarrage…", "Starting…"), Font = new Font("Segoe UI Semibold", 14f), ForeColor = TextMain,
             AutoSize = true, Location = new Point(50, 22)
         };
         card.Controls.Add(_lblStatus);
@@ -106,7 +109,8 @@ internal sealed class MainForm : Form
         // Sortie audio
         Controls.Add(new Label
         {
-            Text = "Sortie audio (le micro virtuel apparaît comme entrée dans Windows)", ForeColor = TextDim,
+            Text = T("Sortie audio (le micro virtuel apparaît comme entrée dans Windows)",
+                     "Audio output (the virtual microphone appears as an input in Windows)"), ForeColor = TextDim,
             AutoSize = true, Location = new Point(30, 284)
         });
         _cmbDevice = new ComboBox
@@ -157,7 +161,7 @@ internal sealed class MainForm : Form
         Controls.Add(_lblCable);
         _btnInstallCable = new Button
         {
-            Text = "Installer le micro virtuel", FlatStyle = FlatStyle.Flat, BackColor = Warn,
+            Text = T("Installer le micro virtuel", "Install the virtual microphone"), FlatStyle = FlatStyle.Flat, BackColor = Warn,
             ForeColor = Color.FromArgb(30, 20, 0), Location = new Point(30, 388), Size = new Size(220, 34),
             Visible = false, Font = new Font("Segoe UI Semibold", 10f)
         };
@@ -168,10 +172,15 @@ internal sealed class MainForm : Form
         // Aide
         Controls.Add(new Label
         {
-            Text = "1. Installez l'application PhoneMic sur votre téléphone (Android).\n" +
+            Text = T(
+                   "1. Installez l'application PhoneMic sur votre téléphone (Android).\n" +
                    "2. Ouvrez-la et activez « Connexion automatique ».\n" +
                    "3. Dès que le téléphone arrive sur le Wi-Fi de ce PC, le micro se connecte seul.\n" +
                    "   Dans vos applications (Discord, Zoom, Jeux…), choisissez « CABLE Output ».",
+                   "1. Install the PhoneMic app on your phone (Android).\n" +
+                   "2. Open it and turn on \"Automatic connection\".\n" +
+                   "3. When the phone joins the Wi-Fi of this PC, the microphone connects by itself.\n" +
+                   "   In your apps (Discord, Zoom, Games…), select \"CABLE Output\"."),
             ForeColor = TextDim, AutoSize = false, Location = new Point(30, 434), Size = new Size(504, 84),
             Font = new Font("Segoe UI", 9.5f)
         });
@@ -179,7 +188,7 @@ internal sealed class MainForm : Form
         // Bas de fenêtre
         _chkStart = new CheckBox
         {
-            Text = "Lancer au démarrage de Windows", ForeColor = TextMain, AutoSize = true,
+            Text = T("Lancer au démarrage de Windows", "Start with Windows"), ForeColor = TextMain, AutoSize = true,
             Location = new Point(30, 528), Checked = Autostart.IsEnabled()
         };
         _chkStart.CheckedChanged += (s, e) =>
@@ -193,7 +202,7 @@ internal sealed class MainForm : Form
 
         var btnHide = new Button
         {
-            Text = "Réduire dans la zone de notification", FlatStyle = FlatStyle.Flat, BackColor = Card,
+            Text = T("Réduire dans la zone de notification", "Minimize to the notification area"), FlatStyle = FlatStyle.Flat, BackColor = Card,
             ForeColor = TextMain, Location = new Point(272, 522), Size = new Size(260, 34)
         };
         btnHide.FlatAppearance.BorderColor = Color.FromArgb(60, 68, 84);
@@ -202,11 +211,11 @@ internal sealed class MainForm : Form
 
         // Zone de notification
         var menu = new ContextMenuStrip();
-        menu.Items.Add("Ouvrir PhoneMic", null, (s, e) => ShowFromTray());
+        menu.Items.Add(T("Ouvrir PhoneMic", "Open PhoneMic"), null, (s, e) => ShowFromTray());
         menu.Items.Add("☕ Buy Me a Coffee", null, (s, e) => OpenKofi());
         menu.Items.Add(new ToolStripSeparator());
-        menu.Items.Add("Quitter", null, (s, e) => ExitApp());
-        _tray = new NotifyIcon { Icon = _iconIdle, Text = "PhoneMic — en attente", Visible = true, ContextMenuStrip = menu };
+        menu.Items.Add(T("Quitter", "Quit"), null, (s, e) => ExitApp());
+        _tray = new NotifyIcon { Icon = _iconIdle, Text = T("PhoneMic — en attente", "PhoneMic — waiting"), Visible = true, ContextMenuStrip = menu };
         _tray.DoubleClick += (s, e) => ShowFromTray();
 
         Load += (s, e) =>
@@ -251,7 +260,9 @@ internal sealed class MainForm : Form
     private void HideToTray()
     {
         Hide();
-        _tray.ShowBalloonTip(1500, "PhoneMic", "PhoneMic continue de fonctionner en arrière-plan. Le micro reste prêt.", ToolTipIcon.Info);
+        _tray.ShowBalloonTip(1500, "PhoneMic",
+            T("PhoneMic continue de fonctionner en arrière-plan. Le micro reste prêt.",
+              "PhoneMic keeps running in the background. The microphone stays ready."), ToolTipIcon.Info);
     }
 
     private void ShowFromTray()
@@ -317,7 +328,8 @@ internal sealed class MainForm : Form
         }
         else
         {
-            _lblCable.Text = "Micro virtuel (VB-Cable) non détecté. Sans lui, le son sort par vos haut-parleurs seulement.";
+            _lblCable.Text = T("Micro virtuel (VB-Cable) non détecté. Sans lui, le son sort par vos haut-parleurs seulement.",
+                                "Virtual microphone (VB-Cable) not found. Without it, the sound only goes to your speakers.");
             _btnInstallCable.Visible = true;
         }
     }
@@ -331,24 +343,27 @@ internal sealed class MainForm : Form
         var progress = new Progress<string>(m => _lblCable.Text = m);
         try
         {
-            _lblCable.Text = "Installation du micro virtuel…";
+            _lblCable.Text = T("Installation du micro virtuel…", "Installing the virtual microphone…");
             var dir = await Task.Run(() => VbCableInstaller.DownloadAsync(progress));
             UseWaitCursor = true;
             var code = await Task.Run(() => VbCableInstaller.RunSilentInstall(dir));
             UseWaitCursor = false;
             Log.Info($"Installation VB-Cable terminée (code {code})");
-            _lblCable.Text = "Micro virtuel installé. Recherche de « CABLE Input »…";
+            _lblCable.Text = T("Micro virtuel installé. Recherche de « CABLE Input »…",
+                                "Virtual microphone installed. Looking for \"CABLE Input\"…");
             bool ready = await VbCableInstaller.WaitForEndpointAsync(20);
             _deviceSignature = "";
             RefreshDevices(force: true);
             if (_output.ActiveIsVirtualCable)
             {
                 _lblCable.ForeColor = Good;
-                _lblCable.Text = "Micro virtuel prêt : « CABLE Input » est sélectionné.";
+                _lblCable.Text = T("Micro virtuel prêt : « CABLE Input » est sélectionné.",
+                                    "Virtual microphone ready: \"CABLE Input\" is selected.");
             }
             else if (VbCableInstaller.IsDriverInstalled())
             {
-                _lblCable.Text = "Pilote installé. Redémarrez Windows si « CABLE Input » n'apparaît pas.";
+                _lblCable.Text = T("Pilote installé. Redémarrez Windows si « CABLE Input » n'apparaît pas.",
+                                    "Driver installed. Restart Windows if \"CABLE Input\" does not appear.");
             }
         }
         catch (Exception ex)
@@ -356,14 +371,14 @@ internal sealed class MainForm : Form
             UseWaitCursor = false;
             Log.Error("Installation VB-Cable: " + ex.Message);
             _lblCable.ForeColor = Warn;
-            _lblCable.Text = "Installation impossible : " + ex.Message;
+            _lblCable.Text = T("Installation impossible : ", "Installation failed: ") + ex.Message;
         }
         finally
         {
             _installing = false;
             _btnInstallCable.Enabled = true;
             _btnInstallCable.Visible = !_output.ActiveIsVirtualCable || !_output.GetDevices().Any(d => d.Name.Contains("CABLE Input", StringComparison.OrdinalIgnoreCase));
-            _btnInstallCable.Text = "Réessayer l'installation";
+            _btnInstallCable.Text = T("Réessayer l'installation", "Try the installation again");
         }
     }
 
@@ -387,26 +402,31 @@ internal sealed class MainForm : Form
             _lastBytes = info.Bytes;
 
             _dot.BackColor = Good;
-            _lblStatus.Text = "Micro actif";
-            _lblDetail.Text = $"Téléphone connecté ({info.RemoteAddress}) · {info.SampleRate / 1000.0:0.#} kHz · {info.Channels} canal{(info.Channels > 1 ? "x" : "")} · {kbps:0} kbit/s";
+            _lblStatus.Text = T("Micro actif", "Microphone active");
+            _lblDetail.Text = T(
+                $"Téléphone connecté ({info.RemoteAddress}) · {info.SampleRate / 1000.0:0.#} kHz · {info.Channels} canal{(info.Channels > 1 ? "x" : "")} · {kbps:0} kbit/s",
+                $"Phone connected ({info.RemoteAddress}) · {info.SampleRate / 1000.0:0.#} kHz · {info.Channels} channel{(info.Channels > 1 ? "s" : "")} · {kbps:0} kbit/s");
             _tray.Icon = _iconActive;
-            _tray.Text = "PhoneMic — micro actif";
+            _tray.Text = T("PhoneMic — micro actif", "PhoneMic — microphone active");
         }
         else if (info != null)
         {
             _dot.BackColor = Warn;
-            _lblStatus.Text = "Connexion figée…";
-            _lblDetail.Text = $"Le téléphone ({info.RemoteAddress}) n'envoie plus de son. Vérifiez le Wi-Fi.";
+            _lblStatus.Text = T("Connexion figée…", "Connection stalled…");
+            _lblDetail.Text = T(
+                $"Le téléphone ({info.RemoteAddress}) n'envoie plus de son. Vérifiez le Wi-Fi.",
+                $"The phone ({info.RemoteAddress}) sends no more sound. Check the Wi-Fi.");
             _tray.Icon = _iconIdle;
-            _tray.Text = "PhoneMic — connexion figée";
+            _tray.Text = T("PhoneMic — connexion figée", "PhoneMic — connection stalled");
         }
         else
         {
             _dot.BackColor = Accent;
-            _lblStatus.Text = "En attente du téléphone";
-            _lblDetail.Text = "Prêt. Le téléphone se connecte tout seul dès qu'il arrive sur le Wi-Fi de ce PC.";
+            _lblStatus.Text = T("En attente du téléphone", "Waiting for the phone");
+            _lblDetail.Text = T("Prêt. Le téléphone se connecte tout seul dès qu'il arrive sur le Wi-Fi de ce PC.",
+                                "Ready. The phone connects by itself as soon as it joins the Wi-Fi of this PC.");
             _tray.Icon = _iconIdle;
-            _tray.Text = "PhoneMic — en attente";
+            _tray.Text = T("PhoneMic — en attente", "PhoneMic — waiting");
             _lastBytes = 0;
             _lastSample = now;
         }
@@ -504,7 +524,7 @@ internal sealed class VuMeter : Control
         using var dl = new SolidBrush(Color.FromArgb(150, 160, 178));
         using var f2 = new Font("Segoe UI", 7.5f);
         g.DrawString("−60", f2, dl, barX, barY + barH + 1);
-        g.DrawString("Niveau d'entrée", f2, dl, barX + barW / 2 - 38, barY + barH + 1);
+        g.DrawString(Loc.T("Niveau d'entrée", "Input level"), f2, dl, barX + barW / 2 - 38, barY + barH + 1);
         g.DrawString("0", f2, dl, barX + barW - 8, barY + barH + 1);
     }
 }

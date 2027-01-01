@@ -93,7 +93,7 @@ public class MicService extends Service {
             return START_NOT_STICKY;
         }
         if (alive.compareAndSet(false, true)) {
-            Notification n = buildNotification("Recherche du PC…", "En attente du PC sur le Wi-Fi");
+            Notification n = buildNotification(getString(R.string.notif_search_title), getString(R.string.notif_search_text));
             try {
                 if (Build.VERSION.SDK_INT >= 29)
                     startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE);
@@ -107,7 +107,7 @@ public class MicService extends Service {
             }
             running = true;
                 level = 0f;
-                setState("Recherche du PC…", "Mettez le PC et le téléphone sur le même Wi-Fi.");
+                setState(getString(R.string.notif_search_title), getString(R.string.state_search_detail));
             acquireLocks();
             listenerThread = new Thread(this::listenLoop, "phonemic-udp");
             listenerThread.start();
@@ -130,8 +130,8 @@ public class MicService extends Service {
         if (streamThread != null) streamThread.interrupt();
         if (listenerThread != null) listenerThread.interrupt();
         releaseLocks();
-        MicService.stateTitle = "Désactivé";
-        MicService.stateDetail = "Activez « Connexion automatique ».";
+        MicService.stateTitle = getString(R.string.status_off);
+        MicService.stateDetail = getString(R.string.detail_off);
         super.onDestroy();
     }
 
@@ -185,7 +185,7 @@ public class MicService extends Service {
         } catch (Exception e) {
             if (alive.get()) {
                 Log.e(TAG, "UDP", e);
-                setState("Wi-Fi indisponible", "Vérifiez que le Wi-Fi est activé.");
+                setState(getString(R.string.state_wifi_title), getString(R.string.state_wifi_detail));
             }
         } finally {
             if (udp != null) {
@@ -222,7 +222,7 @@ public class MicService extends Service {
             AcousticEchoCanceler aec = null;
             boolean connectionBroken = false;
             try {
-                setState("Connexion à " + name + "…", ip);
+                setState(getString(R.string.state_connecting, name), ip);
                 sock = new Socket();
                 sock.connect(new InetSocketAddress(ip, port), 4000);
                 sock.setTcpNoDelay(true);
@@ -230,7 +230,7 @@ public class MicService extends Service {
 
                 if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
                         != PackageManager.PERMISSION_GRANTED) {
-                    setState("Autorisation micro manquante", "Ouvrez PhoneMic et autorisez le micro.");
+                    setState(getString(R.string.state_no_perm_title), getString(R.string.state_no_perm_detail));
                     closeQuietly(sock);
                     sock = null;
                     sleepQuietly(2000);
@@ -240,7 +240,7 @@ public class MicService extends Service {
                 boolean raw = Prefs.raw(this);
                 rec = openRecorder(raw);
                 if (rec == null) {
-                    setState("Micro indisponible", "Un autre appel utilise peut-être le micro.");
+                    setState(getString(R.string.state_mic_busy_title), getString(R.string.state_mic_busy_detail));
                     closeQuietly(sock);
                     sock = null;
                     sleepQuietly(2000);
@@ -274,7 +274,8 @@ public class MicService extends Service {
                 ByteBuffer lenBuf = ByteBuffer.wrap(frame, 0, 4).order(ByteOrder.LITTLE_ENDIAN);
 
                 rec.startRecording();
-                setState("Connecté à " + name, "Micro actif · " + (rate / 1000.0) + " kHz");
+                setState(getString(R.string.state_connected, name),
+                        getString(R.string.state_connected_detail, String.valueOf(rate / 1000.0)));
 
                 long totalBytes = 0;
                 long windowStart = SystemClock.elapsedRealtime();
@@ -303,8 +304,9 @@ public class MicService extends Service {
                             long kbps = Math.round(windowBytes * 8.0 / 1000.0 / dt);
                             windowStart = now;
                             windowBytes = 0;
-                            setState("Connecté à " + name,
-                                    "Micro actif · " + (rate / 1000.0) + " kHz · " + kbps + " kbit/s");
+                            setState(getString(R.string.state_connected, name),
+                                    getString(R.string.state_connected_detail_bps,
+                                            String.valueOf(rate / 1000.0), String.valueOf(kbps)));
                         }
                     }
                 }
@@ -326,7 +328,7 @@ public class MicService extends Service {
                 synchronized (this) {
                     pcIp = null;
                 }
-                setState("Recherche du PC…", "Le PC n'est pas joignable. Nouvel essai automatique…");
+                setState(getString(R.string.notif_search_title), getString(R.string.state_reconnect_detail));
                 sleepQuietly(1500);
             }
         }
@@ -380,7 +382,7 @@ public class MicService extends Service {
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationChannel ch = new NotificationChannel(CHANNEL_ID, "PhoneMic",
                     NotificationManager.IMPORTANCE_LOW);
-            ch.setDescription("État de la connexion micro");
+            ch.setDescription(getString(R.string.notif_channel_desc));
             ch.setShowBadge(false);
             NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
             if (nm != null) nm.createNotificationChannel(ch);
@@ -407,7 +409,7 @@ public class MicService extends Service {
         Intent stop = new Intent(this, MicService.class).setAction("STOP");
         PendingIntent stopPi = PendingIntent.getService(this, 1, stop,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        b.addAction(new Notification.Action.Builder(null, "Arrêter", stopPi).build());
+        b.addAction(new Notification.Action.Builder(null, getString(R.string.notif_stop), stopPi).build());
 
         if (Build.VERSION.SDK_INT >= 26)
             return b.setCategory(Notification.CATEGORY_SERVICE).build();
@@ -418,7 +420,7 @@ public class MicService extends Service {
         MicService.stateTitle = title;
         MicService.stateDetail = detail;
         long now = SystemClock.elapsedRealtime();
-        if (now - lastNotifyAt > 500 || !title.startsWith("Connecté")) {
+        if (now - lastNotifyAt > 500 || !title.startsWith(getString(R.string.state_connected_prefix))) {
             lastNotifyAt = now;
             try {
                 NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);

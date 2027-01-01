@@ -8,6 +8,8 @@
 PhoneMic works like WO Mic, but with no setup: the phone finds the PC by itself on the Wi-Fi
 and streams the microphone at 48 kHz / 16-bit mono (768 kbit/s) with low latency (~100–150 ms).
 
+The interface has two languages: French when Windows (or the phone) is in French, English for all other languages. The PC app, the installer and the Android app detect the language by themselves.
+
 If you like it, you can buy me a coffee: **https://ko-fi.com/Y1S32DARR7**
 
 ## Screenshots

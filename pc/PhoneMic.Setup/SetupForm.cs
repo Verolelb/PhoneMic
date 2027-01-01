@@ -14,13 +14,15 @@ internal sealed class SetupForm : Form
     private static readonly Color Good = Color.FromArgb(34, 197, 94);
     private static readonly Color Bad = Color.FromArgb(239, 68, 68);
 
+    private static string T(string fr, string en) => Loc.T(fr, en);
+
     private readonly Label[] _steps = new Label[4];
     private readonly string[] _stepTexts =
     {
-        "Application PhoneMic sur le PC",
-        "Démarrage automatique avec Windows",
-        "Micro virtuel VB-Cable (pilote audio gratuit)",
-        "Raccourci dans le menu Démarrer",
+        T("Application PhoneMic sur le PC", "PhoneMic app on the PC"),
+        T("Démarrage automatique avec Windows", "Start automatically with Windows"),
+        T("Micro virtuel VB-Cable (pilote audio gratuit)", "Virtual microphone VB-Cable (free audio driver)"),
+        T("Raccourci dans le menu Démarrer", "Start menu shortcut"),
     };
     private readonly TextBox _log;
     private readonly Button _btnInstall;
@@ -31,7 +33,7 @@ internal sealed class SetupForm : Form
     public SetupForm(bool silent = false)
     {
         _silent = silent;
-        Text = "Installation de PhoneMic";
+        Text = T("Installation de PhoneMic", "PhoneMic Setup");
         BackColor = Bg;
         ForeColor = TextMain;
         Font = new Font("Segoe UI", 10f);
@@ -43,12 +45,14 @@ internal sealed class SetupForm : Form
 
         Controls.Add(new Label
         {
-            Text = "Installer PhoneMic", Font = new Font("Segoe UI Semibold", 20f), ForeColor = TextMain,
+            Text = T("Installer PhoneMic", "Install PhoneMic"),
+            Font = new Font("Segoe UI Semibold", 20f), ForeColor = TextMain,
             AutoSize = true, Location = new Point(28, 20)
         });
         Controls.Add(new Label
         {
-            Text = "Transforme votre téléphone Android en micro sans fil pour ce PC.",
+            Text = T("Transforme votre téléphone Android en micro sans fil pour ce PC.",
+                     "Turns your Android phone into a wireless microphone for this PC."),
             ForeColor = TextDim, AutoSize = true, Location = new Point(30, 58)
         });
 
@@ -72,7 +76,8 @@ internal sealed class SetupForm : Form
 
         _btnInstall = new Button
         {
-            Text = "Installer", FlatStyle = FlatStyle.Flat, BackColor = Accent, ForeColor = Color.White,
+            Text = T("Installer", "Install"),
+            FlatStyle = FlatStyle.Flat, BackColor = Accent, ForeColor = Color.White,
             Location = new Point(30, 408), Size = new Size(200, 40), Font = new Font("Segoe UI Semibold", 11f)
         };
         _btnInstall.FlatAppearance.BorderSize = 0;
@@ -81,7 +86,8 @@ internal sealed class SetupForm : Form
 
         _btnClose = new Button
         {
-            Text = "Fermer", FlatStyle = FlatStyle.Flat, BackColor = Card, ForeColor = TextMain,
+            Text = T("Fermer", "Close"),
+            FlatStyle = FlatStyle.Flat, BackColor = Card, ForeColor = TextMain,
             Location = new Point(388, 408), Size = new Size(142, 40)
         };
         _btnClose.FlatAppearance.BorderColor = Color.FromArgb(60, 68, 84);
@@ -122,14 +128,15 @@ internal sealed class SetupForm : Form
             bool extracted = false;
             if (!File.Exists(sourceExe))
             {
-                AddLog("→ Extraction de l'application depuis l'installeur…");
+                AddLog(T("→ Extraction de l'application depuis l'installeur…",
+                         "→ Extracting the app from the installer…"));
                 sourceExe = await Task.Run(() => ExtractAppPayload());
                 extracted = true;
             }
 
             // 1. Copie de l'application
             SetStep(0, 0);
-            AddLog("→ Copie de PhoneMic.exe vers " + AppInfo.InstallDir);
+            AddLog(T("→ Copie de PhoneMic.exe vers ", "→ Copying PhoneMic.exe to ") + AppInfo.InstallDir);
             await Task.Run(() =>
             {
                 foreach (var p in Process.GetProcessesByName("PhoneMic"))
@@ -149,7 +156,8 @@ internal sealed class SetupForm : Form
                 using var key = Registry.CurrentUser.CreateSubKey(AppInfo.RunKey);
                 key.SetValue(AppInfo.RunValueName, $"\"{AppInfo.InstalledExe}\" --minimized");
             });
-            AddLog("✔ Démarrage automatique activé (au prochain démarrage de Windows).");
+            AddLog(T("✔ Démarrage automatique activé (au prochain démarrage de Windows).",
+                     "✔ Start with Windows enabled (on the next Windows start)."));
             SetStep(1, 1);
 
             // 3. Micro virtuel VB-Cable
@@ -158,30 +166,39 @@ internal sealed class SetupForm : Form
             if (VbCableInstaller.IsDriverInstalled())
             {
                 AddLog(VbCableInstaller.HasCableEndpoint()
-                    ? "✔ VB-Cable déjà installé : « CABLE Input » est prêt."
-                    : "✔ VB-Cable déjà installé. « CABLE Input » apparaîtra après un redémarrage de Windows.");
+                    ? T("✔ VB-Cable déjà installé : « CABLE Input » est prêt.",
+                        "✔ VB-Cable already installed: \"CABLE Input\" is ready.")
+                    : T("✔ VB-Cable déjà installé. « CABLE Input » apparaîtra après un redémarrage de Windows.",
+                        "✔ VB-Cable already installed. \"CABLE Input\" will appear after a Windows restart."));
                 SetStep(2, 1);
             }
             else
             {
-                AddLog("→ Téléchargement de VB-Cable depuis vb-audio.com…");
+                AddLog(T("→ Téléchargement de VB-Cable depuis vb-audio.com…",
+                         "→ Downloading VB-Cable from vb-audio.com…"));
                 var dir = await Task.Run(() => VbCableInstaller.DownloadAsync());
-                AddLog("→ Installation du pilote (acceptez la fenêtre Windows qui demande les droits administrateur)…");
+                AddLog(T("→ Installation du pilote (acceptez la fenêtre Windows qui demande les droits administrateur)…",
+                         "→ Installing the driver (accept the Windows window that asks for administrator rights)…"));
                 int code = await Task.Run(() => VbCableInstaller.RunSilentInstall(dir));
                 installedByUs = true;
-                AddLog($"  Fin de l'installation VB-Cable (code {code}).");
-                AddLog("→ Attente de l'apparition du micro virtuel dans Windows…");
+                AddLog(T($"  Fin de l'installation VB-Cable (code {code}).",
+                         $"  End of the VB-Cable install (code {code})."));
+                AddLog(T("→ Attente de l'apparition du micro virtuel dans Windows…",
+                         "→ Waiting for the virtual microphone to appear in Windows…"));
                 bool ready = await VbCableInstaller.WaitForEndpointAsync(20);
                 if (ready || VbCableInstaller.IsDriverInstalled())
                 {
                     AddLog(ready
-                        ? "✔ Micro virtuel VB-Cable installé : « CABLE Input » est prêt."
-                        : "✔ Pilote VB-Cable installé. Redémarrez Windows si « CABLE Input » n'apparaît pas.");
+                        ? T("✔ Micro virtuel VB-Cable installé : « CABLE Input » est prêt.",
+                            "✔ VB-Cable virtual microphone installed: \"CABLE Input\" is ready.")
+                        : T("✔ Pilote VB-Cable installé. Redémarrez Windows si « CABLE Input » n'apparaît pas.",
+                            "✔ VB-Cable driver installed. Restart Windows if \"CABLE Input\" does not appear."));
                     SetStep(2, 1);
                 }
                 else
                 {
-                    AddLog("✖ Pilote non détecté. Vous pourrez l'installer plus tard depuis l'application PhoneMic.");
+                    AddLog(T("✖ Pilote non détecté. Vous pourrez l'installer plus tard depuis l'application PhoneMic.",
+                             "✖ Driver not found. You can install it later from the PhoneMic app."));
                     SetStep(2, 2);
                 }
             }
@@ -197,8 +214,10 @@ internal sealed class SetupForm : Form
                     else if (File.Exists(AppInfo.VbCableOwnedMarker)) File.Delete(AppInfo.VbCableOwnedMarker);
                 }
                 catch { }
-                return hidden.Count > 0 ? $"✔ Micro virtuel prêt. VB-Cable est géré par PhoneMic (pas d'entrée séparée dans « Applications installées »)."
-                                       : "";
+                return hidden.Count > 0
+                    ? T("✔ Micro virtuel prêt. VB-Cable est géré par PhoneMic (pas d'entrée séparée dans « Applications installées »).",
+                        "✔ Virtual microphone ready. VB-Cable is managed by PhoneMic (no separate entry in Installed apps).")
+                    : "";
             });
             if (vbNote.Length > 0) AddLog(vbNote);
 
@@ -212,20 +231,23 @@ internal sealed class SetupForm : Form
                     "PhoneMic.lnk"), AppInfo.InstalledExe);
                 RegisterUninstallEntry();
             });
-            AddLog("✔ Raccourcis créés (menu Démarrer et Bureau).");
-            AddLog("✔ PhoneMic ajouté à « Applications installées » (désinstallation depuis les paramètres Windows).");
+            AddLog(T("✔ Raccourcis créés (menu Démarrer et Bureau).",
+                     "✔ Shortcuts created (Start menu and Desktop)."));
+            AddLog(T("✔ PhoneMic ajouté à « Applications installées » (désinstallation depuis les paramètres Windows).",
+                     "✔ PhoneMic added to Installed apps (uninstall from Windows Settings)."));
             SetStep(3, 1);
 
             AddLog("");
-            AddLog("Installation terminée. PhoneMic démarre maintenant.");
-            _btnInstall.Text = "Relancer PhoneMic";
+            AddLog(T("Installation terminée. PhoneMic démarre maintenant.",
+                     "Installation complete. PhoneMic starts now."));
+            _btnInstall.Text = T("Relancer PhoneMic", "Restart PhoneMic");
             _btnInstall.Click += (s, e) => StartApp();
             await Task.Delay(800);
             StartApp();
         }
         catch (Exception ex)
         {
-            AddLog("✖ Erreur : " + ex.Message);
+            AddLog(T("✖ Erreur : ", "✖ Error: ") + ex.Message);
         }
         finally
         {
@@ -242,7 +264,8 @@ internal sealed class SetupForm : Form
         var target = Path.Combine(Path.GetTempPath(), "PhoneMicSetup", "PhoneMic.exe");
         Directory.CreateDirectory(Path.GetDirectoryName(target)!);
         using var stream = typeof(SetupForm).Assembly.GetManifestResourceStream("PhoneMic.exe")
-            ?? throw new InvalidOperationException("PhoneMic.exe est absent de l'installeur.");
+            ?? throw new InvalidOperationException(T("PhoneMic.exe est absent de l'installeur.",
+                                                     "PhoneMic.exe is missing from the installer."));
         using var fs = File.Create(target);
         stream.CopyTo(fs);
         return target;
@@ -276,12 +299,13 @@ internal sealed class SetupForm : Form
 
     private static void CreateShortcut(string lnkPath, string target)
     {
-        var type = Type.GetTypeFromProgID("WScript.Shell") ?? throw new InvalidOperationException("WScript.Shell indisponible");
+        var type = Type.GetTypeFromProgID("WScript.Shell")
+            ?? throw new InvalidOperationException(T("WScript.Shell indisponible", "WScript.Shell unavailable"));
         dynamic shell = Activator.CreateInstance(type)!;
         dynamic lnk = shell.CreateShortcut(lnkPath);
         lnk.TargetPath = target;
         lnk.WorkingDirectory = Path.GetDirectoryName(target);
-        lnk.Description = "PhoneMic — micro sans fil";
+        lnk.Description = T("PhoneMic — micro sans fil", "PhoneMic — wireless microphone");
         lnk.Save();
     }
 }

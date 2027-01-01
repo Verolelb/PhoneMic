@@ -22,6 +22,7 @@
   <ItemGroup>
     <Compile Include="..\Shared\VbCable.cs" Link="VbCable.cs" />
     <Compile Include="..\Shared\AppInfo.cs" Link="AppInfo.cs" />
+    <Compile Include="..\Shared\Loc.cs" Link="Loc.cs" />
   </ItemGroup>
 
 </Project>

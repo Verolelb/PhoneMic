@@ -41,12 +41,12 @@ public class MainActivity extends Activity {
                 detail = MicService.stateDetail;
                 vuMeter.setLevel(MicService.level);
             } else if (Prefs.auto(MainActivity.this)) {
-                title = "Démarrage…";
-                detail = "La connexion automatique démarre.";
+                title = getString(R.string.starting);
+                detail = getString(R.string.starting_detail);
                 vuMeter.setLevel(0f);
             } else {
-                title = "Désactivé";
-                detail = "Activez « Connexion automatique » pour que le téléphone devienne le micro de votre PC.";
+                title = getString(R.string.status_off);
+                detail = getString(R.string.detail_off);
                 vuMeter.setLevel(0f);
             }
             if (!title.equals(shownTitle)) {
@@ -133,7 +133,7 @@ public class MainActivity extends Activity {
         } else {
             swAuto.setChecked(false);
             Prefs.setAuto(this, false);
-            Toast.makeText(this, "Sans accès au micro, PhoneMic ne peut pas fonctionner.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.toast_no_mic, Toast.LENGTH_LONG).show();
         }
     }
 
@@ -141,14 +141,14 @@ public class MainActivity extends Activity {
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(KOFI_URL)));
         } catch (Exception e) {
-            Toast.makeText(this, "Navigateur indisponible.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.toast_no_browser, Toast.LENGTH_SHORT).show();
         }
     }
 
     private void openBatterySettings() {
         PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
         if (pm != null && pm.isIgnoringBatteryOptimizations(getPackageName())) {
-            Toast.makeText(this, "Déjà autorisé : le micro reste actif en arrière-plan.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.toast_battery_ok, Toast.LENGTH_SHORT).show();
             return;
         }
         try {
