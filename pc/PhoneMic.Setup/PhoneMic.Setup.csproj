@@ -16,6 +16,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="..\..\dist\PhoneMic.exe" LogicalName="PhoneMic.exe" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Include="..\Shared\VbCable.cs" Link="VbCable.cs" />
     <Compile Include="..\Shared\AppInfo.cs" Link="AppInfo.cs" />
   </ItemGroup>

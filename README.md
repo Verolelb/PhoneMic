@@ -24,7 +24,7 @@ If you like it, you can buy me a coffee: **https://ko-fi.com/Y1S32DARR7**
 
 | File | Role |
 |---|---|
-| `PhoneMicSetup.exe` | Windows installer: copies the app, enables start with Windows, installs the virtual mic VB-Cable (hidden), creates shortcuts and the Installed apps entry |
+| `PhoneMicSetup.exe` | Complete Windows installer (one file, the app is inside): copies the app, enables start with Windows, installs the virtual mic VB-Cable (hidden), creates shortcuts and the Installed apps entry |
 | `PhoneMic.exe` | PC app (tray icon): waits for the phone and plays the sound to the virtual mic |
 | `PhoneMic-Android.apk` | Android app (Android 8 and newer) |
 
@@ -35,7 +35,7 @@ Build them with the commands in [Build from source](#build-from-source).
 
 ### 1. On the PC
 
-Double-click `dist/PhoneMicSetup.exe`, then click **Installer**.
+Double-click `PhoneMicSetup.exe` (one file, complete), then click **Installer**.
 A Windows prompt (UAC) asks for administrator rights: it is needed to install the free
 **VB-Cable** audio driver (vb-audio.com), which creates the virtual microphone.
 

@@ -119,12 +119,12 @@ internal sealed class SetupForm : Form
         {
             var sourceDir = AppContext.BaseDirectory;
             var sourceExe = Path.Combine(sourceDir, "PhoneMic.exe");
+            bool extracted = false;
             if (!File.Exists(sourceExe))
             {
-                foreach (var f in _steps) { }
-                _log.AppendText("PhoneMic.exe introuvable à côté de l'installeur.\r\n" +
-                                "Téléchargez le dossier complet (PhoneMicSetup.exe + PhoneMic.exe) et relancez.\r\n");
-                return;
+                AddLog("→ Extraction de l'application depuis l'installeur…");
+                sourceExe = await Task.Run(() => ExtractAppPayload());
+                extracted = true;
             }
 
             // 1. Copie de l'application
@@ -138,6 +138,7 @@ internal sealed class SetupForm : Form
                 }
                 Directory.CreateDirectory(AppInfo.InstallDir);
                 File.Copy(sourceExe, AppInfo.InstalledExe, overwrite: true);
+                if (extracted) { try { File.Delete(sourceExe); } catch { } }
             });
             SetStep(0, 1);
 
@@ -233,6 +234,18 @@ internal sealed class SetupForm : Form
             _btnClose.Enabled = true;
             if (_silent) Close();
         }
+    }
+
+    /// <summary>Extrait PhoneMic.exe embarqué dans cet installeur (installeur complet, un seul fichier).</summary>
+    private static string ExtractAppPayload()
+    {
+        var target = Path.Combine(Path.GetTempPath(), "PhoneMicSetup", "PhoneMic.exe");
+        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+        using var stream = typeof(SetupForm).Assembly.GetManifestResourceStream("PhoneMic.exe")
+            ?? throw new InvalidOperationException("PhoneMic.exe est absent de l'installeur.");
+        using var fs = File.Create(target);
+        stream.CopyTo(fs);
+        return target;
     }
 
     private static void StartApp()

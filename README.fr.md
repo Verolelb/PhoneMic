@@ -17,7 +17,7 @@ et envoie le micro en 48 kHz / 16 bits mono (768 kbit/s) avec une latence faible
 
 | Fichier | Rôle |
 |---|---|
-| `PhoneMicSetup.exe` | Installeur Windows : copie l'app, active le démarrage avec Windows, installe le micro virtuel VB-Cable (masqué), crée les raccourcis et l'entrée dans Applications installées |
+| `PhoneMicSetup.exe` | Installeur Windows complet (un seul fichier, l'app est dedans) : copie l'app, active le démarrage avec Windows, installe le micro virtuel VB-Cable (masqué), crée les raccourcis et l'entrée dans Applications installées |
 | `PhoneMic.exe` | Application PC (zone de notification) : attend le téléphone et joue le son vers le micro virtuel |
 | `PhoneMic-Android.apk` | Application Android (Android 8 et plus) |
 
@@ -25,7 +25,7 @@ et envoie le micro en 48 kHz / 16 bits mono (768 kbit/s) avec une latence faible
 
 ### 1. Sur le PC
 
-Double-cliquez sur `dist/PhoneMicSetup.exe` puis sur **Installer**.
+Double-cliquez sur `PhoneMicSetup.exe` (un seul fichier, complet) puis sur **Installer**.
 Une fenêtre Windows (UAC) demande les droits administrateur : elle sert à installer
 le pilote audio gratuit **VB-Cable** (vb-audio.com), qui crée le micro virtuel.
 
