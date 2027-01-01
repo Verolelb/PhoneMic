@@ -3,8 +3,15 @@ namespace PhoneMic;
 internal static class Program
 {
     [STAThread]
-    private static void Main()
+    private static void Main(string[] args)
     {
+        if (args.Any(a => string.Equals(a, "--uninstall", StringComparison.OrdinalIgnoreCase)))
+        {
+            Uninstaller.Run(quiet: args.Any(a => string.Equals(a, "--quiet", StringComparison.OrdinalIgnoreCase)),
+                elevatedRetry: args.Any(a => string.Equals(a, "--elevated", StringComparison.OrdinalIgnoreCase)));
+            return;
+        }
+
         using var mutex = new Mutex(true, "PhoneMic.Server.SingleInstance", out bool createdNew);
         if (!createdNew) return; // déjà lancé (zone de notification)
 

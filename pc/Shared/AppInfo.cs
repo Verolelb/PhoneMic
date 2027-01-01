@@ -25,4 +25,8 @@ public static class AppInfo
 
     public const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     public const string RunValueName = "PhoneMic";
+
+    public const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PhoneMic";
+    public static string VbCableOwnedMarker => Path.Combine(InstallDir, "vbcable.owned");
+    public static string VbCableHiddenMarker => Path.Combine(InstallDir, "vbcable.hidden");
 }

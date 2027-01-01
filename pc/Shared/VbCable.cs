@@ -101,18 +101,120 @@ public static class VbCableInstaller
         throw new Exception("Téléchargement de VB-Cable impossible : " + last?.Message);
     }
 
-    /// <summary>Lance l'installeur VB-Cable en mode silencieux avec élévation (fenêtre UAC).</summary>
+    private const string UninstallRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
+
+    /// <summary>Clés de désinstallation de VB-Cable trouvées dans le registre Windows.</summary>
+    public static List<string> FindUninstallKeyNames()
+    {
+        var list = new List<string>();
+        try
+        {
+            using var root = Registry.LocalMachine.OpenSubKey(UninstallRoot);
+            if (root == null) return list;
+            foreach (var name in root.GetSubKeyNames())
+            {
+                try
+                {
+                    using var k = root.OpenSubKey(name);
+                    if (k == null) continue;
+                    var dn = k.GetValue("DisplayName") as string ?? "";
+                    var us = k.GetValue("UninstallString") as string ?? "";
+                    if (dn.Contains("VBCABLE", StringComparison.OrdinalIgnoreCase) ||
+                        us.Contains("VBCABLE", StringComparison.OrdinalIgnoreCase))
+                        list.Add(name);
+                }
+                catch { }
+            }
+        }
+        catch { }
+        return list;
+    }
+
+    /// <summary>Masque l'entrée VB-Cable de « Applications installées » (SystemComponent=1). Droits administrateur requis.</summary>
+    public static List<string> HideUninstallEntries()
+    {
+        var hidden = new List<string>();
+        foreach (var name in FindUninstallKeyNames())
+        {
+            try
+            {
+                using var k = Registry.LocalMachine.OpenSubKey(UninstallRoot + "\\" + name, writable: true);
+                if (k == null) continue;
+                k.SetValue("SystemComponent", 1, RegistryValueKind.DWord);
+                hidden.Add(name);
+            }
+            catch { }
+        }
+        return hidden;
+    }
+
+    /// <summary>Rend de nouveau visible l'entrée VB-Cable (retire SystemComponent). Droits administrateur requis.</summary>
+    public static void RestoreUninstallEntries(IEnumerable<string> names)
+    {
+        foreach (var name in names)
+        {
+            try
+            {
+                using var k = Registry.LocalMachine.OpenSubKey(UninstallRoot + "\\" + name, writable: true);
+                k?.DeleteValue("SystemComponent", throwOnMissingValue: false);
+            }
+            catch { }
+        }
+    }
+
+    /// <summary>Désinstalle VB-Cable en silence. Droits administrateur requis.</summary>
+    public static int RunSilentUninstall()
+    {
+        string? exe = null;
+        foreach (var dir in new[] { @"C:\Program Files\VB\CABLE", @"C:\Program Files (x86)\VB\CABLE" })
+        {
+            var setup = Path.Combine(dir, "VBCABLE_Setup_x64.exe");
+            if (File.Exists(setup)) { exe = setup; break; }
+        }
+        if (exe == null)
+        {
+            foreach (var name in FindUninstallKeyNames())
+            {
+                try
+                {
+                    using var k = Registry.LocalMachine.OpenSubKey(UninstallRoot + "\\" + name);
+                    var us = (k?.GetValue("UninstallString") as string ?? "").Trim().Trim('"');
+                    if (File.Exists(us)) { exe = us; break; }
+                }
+                catch { }
+            }
+        }
+        if (exe == null) return -1;
+
+        var psi = new ProcessStartInfo(exe, "-u -h") { WorkingDirectory = Path.GetDirectoryName(exe)! };
+        if (!IsElevated) { psi.UseShellExecute = true; psi.Verb = "runas"; }
+        using var p = Process.Start(psi) ?? throw new InvalidOperationException("Impossible de lancer la désinstallation VB-Cable.");
+        p.WaitForExit();
+        return p.ExitCode;
+    }
+
+    public static bool IsElevated
+    {
+        get
+        {
+            try
+            {
+                using var id = System.Security.Principal.WindowsIdentity.GetCurrent();
+                return new System.Security.Principal.WindowsPrincipal(id)
+                    .IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
+            }
+            catch { return false; }
+        }
+    }
+
+    /// <summary>Lance l'installeur VB-Cable en mode silencieux avec élévation (fenêtre UAC si non administrateur).</summary>
     public static int RunSilentInstall(string extractedDir)
     {
         var exe = Path.Combine(extractedDir, "VBCABLE_Setup_x64.exe");
         if (!File.Exists(exe)) throw new FileNotFoundException("VBCABLE_Setup_x64.exe introuvable", exe);
 
-        var psi = new ProcessStartInfo(exe, "-i -h")
-        {
-            WorkingDirectory = extractedDir,
-            UseShellExecute = true,
-            Verb = "runas", // demande l'élévation (UAC)
-        };
+        var psi = new ProcessStartInfo(exe, "-i -h") { WorkingDirectory = extractedDir };
+        if (!IsElevated) { psi.UseShellExecute = true; psi.Verb = "runas"; } // demande l'élévation (UAC)
         using var p = Process.Start(psi) ?? throw new InvalidOperationException("Impossible de lancer l'installeur VB-Cable.");
         p.WaitForExit();
         return p.ExitCode;

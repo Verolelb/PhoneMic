@@ -17,7 +17,7 @@ et envoie le micro en 48 kHz / 16 bits mono (768 kbit/s) avec une latence faible
 
 | Fichier | Rôle |
 |---|---|
-| `PhoneMicSetup.exe` | Installeur Windows : copie l'app, active le démarrage avec Windows, installe le micro virtuel VB-Cable, crée les raccourcis |
+| `PhoneMicSetup.exe` | Installeur Windows : copie l'app, active le démarrage avec Windows, installe le micro virtuel VB-Cable (masqué), crée les raccourcis et l'entrée dans Applications installées |
 | `PhoneMic.exe` | Application PC (zone de notification) : attend le téléphone et joue le son vers le micro virtuel |
 | `PhoneMic-Android.apk` | Application Android (Android 8 et plus) |
 
@@ -33,6 +33,10 @@ Une fois installé, Windows voit un nouveau micro : **CABLE Output (VB-Audio Vir
 Choisissez-le dans Discord, Zoom, OBS, Teams, vos jeux, etc.
 
 PhoneMic démarre à chaque ouverture de session et reste dans la zone de notification.
+
+PhoneMic apparaît comme **une seule entrée** dans **Applications installées** (Paramètres → Applications).
+VB-Cable est installé en silence avec lui et reste invisible dans cette liste.
+Pour tout supprimer, cliquez sur **Désinstaller** à côté de PhoneMic dans les paramètres Windows.
 
 ### 2. Sur le téléphone
 

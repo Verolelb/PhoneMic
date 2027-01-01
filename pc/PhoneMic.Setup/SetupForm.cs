@@ -26,9 +26,11 @@ internal sealed class SetupForm : Form
     private readonly Button _btnInstall;
     private readonly Button _btnClose;
     private bool _busy;
+    private readonly bool _silent;
 
-    public SetupForm()
+    public SetupForm(bool silent = false)
     {
+        _silent = silent;
         Text = "Installation de PhoneMic";
         BackColor = Bg;
         ForeColor = TextMain;
@@ -85,6 +87,8 @@ internal sealed class SetupForm : Form
         _btnClose.FlatAppearance.BorderColor = Color.FromArgb(60, 68, 84);
         _btnClose.Click += (s, e) => Close();
         Controls.Add(_btnClose);
+
+        if (_silent) Shown += async (s, e) => await InstallAsync();
     }
 
     private void SetStep(int index, int state) // 0 = en cours, 1 = ok, 2 = échec/avertissement
@@ -149,6 +153,7 @@ internal sealed class SetupForm : Form
 
             // 3. Micro virtuel VB-Cable
             SetStep(2, 0);
+            bool installedByUs = false;
             if (VbCableInstaller.IsDriverInstalled())
             {
                 AddLog(VbCableInstaller.HasCableEndpoint()
@@ -162,6 +167,7 @@ internal sealed class SetupForm : Form
                 var dir = await Task.Run(() => VbCableInstaller.DownloadAsync());
                 AddLog("→ Installation du pilote (acceptez la fenêtre Windows qui demande les droits administrateur)…");
                 int code = await Task.Run(() => VbCableInstaller.RunSilentInstall(dir));
+                installedByUs = true;
                 AddLog($"  Fin de l'installation VB-Cable (code {code}).");
                 AddLog("→ Attente de l'apparition du micro virtuel dans Windows…");
                 bool ready = await VbCableInstaller.WaitForEndpointAsync(20);
@@ -179,7 +185,23 @@ internal sealed class SetupForm : Form
                 }
             }
 
-            // 4. Raccourci menu Démarrer
+            // 3b. VB-Cable reste invisible : on masque son entrée dans « Applications installées »
+            string vbNote = await Task.Run(() =>
+            {
+                var hidden = VbCableInstaller.HideUninstallEntries();
+                try
+                {
+                    if (hidden.Count > 0) File.WriteAllLines(AppInfo.VbCableHiddenMarker, hidden);
+                    if (installedByUs) File.WriteAllText(AppInfo.VbCableOwnedMarker, "1");
+                    else if (File.Exists(AppInfo.VbCableOwnedMarker)) File.Delete(AppInfo.VbCableOwnedMarker);
+                }
+                catch { }
+                return hidden.Count > 0 ? $"✔ Micro virtuel prêt. VB-Cable est géré par PhoneMic (pas d'entrée séparée dans « Applications installées »)."
+                                       : "";
+            });
+            if (vbNote.Length > 0) AddLog(vbNote);
+
+            // 4. Raccourcis + entrée « Applications installées »
             SetStep(3, 0);
             await Task.Run(() =>
             {
@@ -187,8 +209,10 @@ internal sealed class SetupForm : Form
                 CreateShortcut(Path.Combine(programs, "PhoneMic.lnk"), AppInfo.InstalledExe);
                 CreateShortcut(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
                     "PhoneMic.lnk"), AppInfo.InstalledExe);
+                RegisterUninstallEntry();
             });
             AddLog("✔ Raccourcis créés (menu Démarrer et Bureau).");
+            AddLog("✔ PhoneMic ajouté à « Applications installées » (désinstallation depuis les paramètres Windows).");
             SetStep(3, 1);
 
             AddLog("");
@@ -207,6 +231,7 @@ internal sealed class SetupForm : Form
             _busy = false;
             _btnInstall.Enabled = true;
             _btnClose.Enabled = true;
+            if (_silent) Close();
         }
     }
 
@@ -217,6 +242,23 @@ internal sealed class SetupForm : Form
             Process.Start(new ProcessStartInfo(AppInfo.InstalledExe) { UseShellExecute = true });
         }
         catch { }
+    }
+
+    private static void RegisterUninstallEntry()
+    {
+        using var key = Registry.CurrentUser.CreateSubKey(AppInfo.UninstallKey);
+        long sizeKb = 0;
+        try { sizeKb = new FileInfo(AppInfo.InstalledExe).Length / 1024; } catch { }
+        key.SetValue("DisplayName", AppInfo.ProductName);
+        key.SetValue("DisplayVersion", AppInfo.Version);
+        key.SetValue("Publisher", "Verolelb");
+        key.SetValue("DisplayIcon", AppInfo.InstalledExe + ",0");
+        key.SetValue("InstallLocation", AppInfo.InstallDir);
+        key.SetValue("UninstallString", $"\"{AppInfo.InstalledExe}\" --uninstall");
+        key.SetValue("QuietUninstallString", $"\"{AppInfo.InstalledExe}\" --uninstall --quiet");
+        key.SetValue("NoModify", 1, RegistryValueKind.DWord);
+        key.SetValue("NoRepair", 1, RegistryValueKind.DWord);
+        if (sizeKb > 0) key.SetValue("EstimatedSize", (int)sizeKb, RegistryValueKind.DWord);
     }
 
     private static void CreateShortcut(string lnkPath, string target)

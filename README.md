@@ -24,7 +24,7 @@ If you like it, you can buy me a coffee: **https://ko-fi.com/Y1S32DARR7**
 
 | File | Role |
 |---|---|
-| `PhoneMicSetup.exe` | Windows installer: copies the app, enables start with Windows, installs the virtual mic VB-Cable, creates shortcuts |
+| `PhoneMicSetup.exe` | Windows installer: copies the app, enables start with Windows, installs the virtual mic VB-Cable (hidden), creates shortcuts and the Installed apps entry |
 | `PhoneMic.exe` | PC app (tray icon): waits for the phone and plays the sound to the virtual mic |
 | `PhoneMic-Android.apk` | Android app (Android 8 and newer) |
 
@@ -43,6 +43,10 @@ After installation, Windows shows a new microphone: **CABLE Output (VB-Audio Vir
 Pick it in Discord, Zoom, OBS, Teams, your games, etc.
 
 PhoneMic starts at every Windows sign-in and stays in the notification area.
+
+PhoneMic shows as a **single entry** in **Installed apps** (Settings → Apps).
+VB-Cable is installed silently with it and stays invisible in that list.
+To remove everything, click **Uninstall** next to PhoneMic in Windows Settings.
 It has a **☕ Buy Me a Coffee** button in the window and in the tray menu.
 
 ### 2. On the phone
