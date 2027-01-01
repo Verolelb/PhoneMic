@@ -4,6 +4,18 @@ namespace PhoneMic;
 
 internal static class AppIcon
 {
+    /// <summary>Icône du programme (celle de l'exe, identique à l'icône Android).</summary>
+    public static Icon LoadIdle()
+    {
+        try
+        {
+            var icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath!);
+            if (icon != null) return icon;
+        }
+        catch { }
+        return Create(Color.FromArgb(59, 130, 246));
+    }
+
     /// <summary>Dessine une icône de micro (cercle coloré + micro blanc).</summary>
     public static Icon Create(Color accent, int size = 32)
     {

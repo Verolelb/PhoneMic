@@ -12,6 +12,7 @@
     <Version>1.0.0</Version>
     <Product>PhoneMic Setup</Product>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\Shared\app.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

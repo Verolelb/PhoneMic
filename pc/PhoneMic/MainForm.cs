@@ -18,7 +18,7 @@ internal sealed class MainForm : Form
     private readonly AudioOutput _output = new();
     private readonly MicServer _server;
     private readonly NotifyIcon _tray;
-    private readonly Icon _iconIdle = AppIcon.Create(Color.FromArgb(59, 130, 246));
+    private readonly Icon _iconIdle = AppIcon.LoadIdle();
     private readonly Icon _iconActive = AppIcon.Create(Color.FromArgb(34, 197, 94));
     private readonly System.Windows.Forms.Timer _timer = new() { Interval = 500 };
     private readonly System.Windows.Forms.Timer _vuTimer = new() { Interval = 40 };
