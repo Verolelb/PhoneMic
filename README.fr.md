@@ -63,6 +63,8 @@ Pour tout supprimer, cliquez sur **Désinstaller** à côté de PhoneMic dans le
 - **Téléphone → Micro brut (haute qualité)** : désactivé = mode voix avec réduction de bruit ;
   activé = son brut du micro, sans traitement.
 - **PC → liste « Sortie audio »** : permet de choisir un autre périphérique que `CABLE Input`.
+- **PC → case « Réduction d'écho »** (activée par défaut) : annule le son du PC (voix de l'assistant,
+  musique, jeu…) que le micro du téléphone entend. Le son joué sur la sortie par défaut du PC sert de référence.
 - **PC → case « Lancer au démarrage de Windows »**.
 
 ## Limites à connaître
@@ -75,6 +77,8 @@ Pour tout supprimer, cliquez sur **Désinstaller** à côté de PhoneMic dans le
 - Certains téléphones (Xiaomi, Huawei, Samsung…) coupent les services en arrière-plan :
   utilisez le bouton « Autoriser le fonctionnement en arrière-plan » et, si besoin,
   déverrouillez PhoneMic dans les réglages de batterie du constructeur.
+- La réduction d'écho ne marche que si le son sort par la sortie par défaut du PC et si le téléphone
+  entend les haut-parleurs. Il peut rester un petit reste ; un casque supprime complètement l'écho.
 - Pare-feu Windows : au premier lancement, autorisez PhoneMic pour les réseaux privés
   (ports TCP 47811 et UDP 47812).
 
@@ -85,6 +89,8 @@ Pour tout supprimer, cliquez sur **Désinstaller** à côté de PhoneMic dans le
 - Audio : TCP 47811. En-tête `PMIC` + version + fréquence + canaux + bits, puis trames
   `[longueur 4 octets LE][PCM 16 bits]` de 20 ms.
 - PC : .NET 11 WinForms + NAudio (WASAPI partagé, conversion automatique de format).
+  Réduction d'écho : WebRTC AEC3 (module audio de WebRTC, paquet `SoundFlow.Extensions.WebRtc.Apm`),
+  avec la sortie par défaut du PC capturée en boucle comme référence.
 - Téléphone : Java pur, aucun composant externe, `AudioRecord` (MIC ou VOICE_RECOGNITION),
   service de premier plan, redémarrage auto après boot.
 
@@ -114,5 +120,8 @@ Sources : `pc/PhoneMic` (app), `pc/PhoneMic.Setup` (installeur), `pc/Shared` (pr
 PhoneMic est un logiciel libre sous **GNU General Public License v3.0** — voir [LICENSE](LICENSE).
 Vous pouvez l'utiliser, le modifier et le partager. Si vous partagez l'application ou une version
 modifiée, vous devez aussi partager le code source, sous la même licence.
+
+Bibliothèques tierces : NAudio (MIT), VB-Cable (donationware, vb-audio.com), WebRTC Audio Processing
+Module / AEC3 (BSD-3-Clause) via SoundFlow.Extensions.WebRtc.Apm (MIT).
 
 Si le projet vous aide, vous pouvez m'offrir un café : https://ko-fi.com/Y1S32DARR7

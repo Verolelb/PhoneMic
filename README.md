@@ -76,6 +76,8 @@ The app has a **☕ Buy Me a Coffee** button too.
 - **Phone → Micro brut (haute qualité)**: off = voice mode with noise reduction;
   on = raw microphone sound, no processing.
 - **PC → “Sortie audio” list**: lets you pick a device other than `CABLE Input`.
+- **PC → “Echo reduction” checkbox** (on by default): removes the PC sound (assistant voice,
+  music, game…) that the phone microphone picks up. The PC default output is used as the reference.
 - **PC → “Lancer au démarrage de Windows”** checkbox.
 - Both apps show an input level meter (VU meter, −60 to 0 dB).
 
@@ -89,6 +91,8 @@ The app has a **☕ Buy Me a Coffee** button too.
 - Some phones (Xiaomi, Huawei, Samsung…) stop background services: use the
   “Autoriser le fonctionnement en arrière-plan” button and, if needed, allow PhoneMic
   in the manufacturer's battery settings.
+- Echo reduction works only if the sound plays on the PC default output and the phone hears the
+  speakers. A small amount can remain; headphones remove the echo completely.
 - Windows Firewall: on first launch, allow PhoneMic on private networks
   (TCP 47811 and UDP 47812).
 
@@ -99,6 +103,8 @@ The app has a **☕ Buy Me a Coffee** button too.
 - Audio: TCP 47811. Header `PMIC` + version + sample rate + channels + bits, then frames
   `[4-byte length LE][16-bit PCM]` of 20 ms.
 - PC: .NET 11 WinForms + NAudio (shared WASAPI, automatic format conversion).
+  Echo reduction: WebRTC AEC3 (WebRTC Audio Processing Module, package `SoundFlow.Extensions.WebRtc.Apm`),
+  with the PC default output captured as a loopback reference.
 - Phone: plain Java, no external component, `AudioRecord` (MIC or VOICE_RECOGNITION),
   foreground service, automatic restart after boot.
 
@@ -130,6 +136,9 @@ French README: [README.fr.md](README.fr.md)
 PhoneMic is free software under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
 You can use, modify and share it. If you share it or a modified version, you must
 share the source code too, under the same license.
+
+Third-party libraries: NAudio (MIT), VB-Cable (donationware, vb-audio.com), WebRTC Audio Processing
+Module / AEC3 (BSD-3-Clause) via SoundFlow.Extensions.WebRtc.Apm (MIT).
 
 ## Support
 

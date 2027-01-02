@@ -7,6 +7,7 @@ internal sealed class Config
     public string? DeviceId { get; set; } = null;
     public bool StartWithWindows { get; set; } = true;
     public bool StartMinimized { get; set; } = true;
+    public bool EchoCancellation { get; set; } = true;
     public int TcpPort { get; set; } = AppInfo.TcpPort;
 
     public static Config Load()

@@ -4,7 +4,7 @@ namespace PhoneMic;
 public static class AppInfo
 {
     public const string ProductName = "PhoneMic";
-    public const string Version = "1.0.0";
+    public const string Version = "1.1.0";
     public const int TcpPort = 47811; // audio (TCP)
     public const int UdpPort = 47812; // découverte (UDP broadcast)
     public const string BeaconPrefix = "PHONEMIC|1|";

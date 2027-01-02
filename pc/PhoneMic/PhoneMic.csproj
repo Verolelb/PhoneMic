@@ -9,7 +9,7 @@
     <AssemblyName>PhoneMic</AssemblyName>
     <RootNamespace>PhoneMic</RootNamespace>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Product>PhoneMic</Product>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\Shared\app.ico</ApplicationIcon>
@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="SoundFlow.Extensions.WebRtc.Apm" Version="1.4.2" />
   </ItemGroup>
 
   <ItemGroup>

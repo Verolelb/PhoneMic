@@ -34,7 +34,7 @@ internal sealed class MainForm : Form
     private VuMeter _meter = null!;
     private ComboBox _cmbDevice = null!;
     private Button _btnInstallCable = null!;
-    private CheckBox _chkStart = null!;
+    private CheckBox _chkStart = null!, _chkEcho = null!;
     private long _lastBytes;
     private DateTime _lastSample = DateTime.Now;
     private DateTime _lastDeviceRefresh = DateTime.MinValue;
@@ -52,7 +52,7 @@ internal sealed class MainForm : Form
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
-        ClientSize = new Size(560, 566);
+        ClientSize = new Size(560, 606);
         Icon = _iconIdle;
 
         // Titre
@@ -186,10 +186,27 @@ internal sealed class MainForm : Form
         });
 
         // Bas de fenêtre
+        _chkEcho = new CheckBox
+        {
+            Text = T("Réduction d'écho (enlève le son du PC entendu par le téléphone)",
+                     "Echo reduction (removes PC sound picked up by the phone)"),
+            ForeColor = TextMain, AutoSize = true,
+            Location = new Point(30, 524), Checked = _config.EchoCancellation
+        };
+        _chkEcho.CheckedChanged += (s, e) =>
+        {
+            if (_loading) return;
+            _config.EchoCancellation = _chkEcho.Checked;
+            _config.Save();
+            _output.EchoCancellation = _chkEcho.Checked;
+            Log.Info("Réduction d'écho: " + (_chkEcho.Checked ? "activée" : "coupée"));
+        };
+        Controls.Add(_chkEcho);
+
         _chkStart = new CheckBox
         {
             Text = T("Lancer au démarrage de Windows", "Start with Windows"), ForeColor = TextMain, AutoSize = true,
-            Location = new Point(30, 528), Checked = Autostart.IsEnabled()
+            Location = new Point(30, 562), Checked = Autostart.IsEnabled()
         };
         _chkStart.CheckedChanged += (s, e) =>
         {
@@ -203,7 +220,7 @@ internal sealed class MainForm : Form
         var btnHide = new Button
         {
             Text = T("Réduire dans la zone de notification", "Minimize to the notification area"), FlatStyle = FlatStyle.Flat, BackColor = Card,
-            ForeColor = TextMain, Location = new Point(272, 522), Size = new Size(260, 34)
+            ForeColor = TextMain, Location = new Point(272, 556), Size = new Size(260, 34)
         };
         btnHide.FlatAppearance.BorderColor = Color.FromArgb(60, 68, 84);
         btnHide.Click += (s, e) => Hide();
@@ -221,6 +238,7 @@ internal sealed class MainForm : Form
         Load += (s, e) =>
         {
             RefreshDevices(force: true);
+            _output.EchoCancellation = _chkEcho.Checked;
             _loading = false;
             _server.Start();
             _lastSample = DateTime.Now;

@@ -17,6 +17,10 @@ internal sealed class AudioOutput : IDisposable
     private BufferedWaveProvider? _buffer;
     private WaveFormat? _format;
     private string? _deviceId;
+    private readonly EchoCanceller _echo = new();
+
+    /// <summary>Annulation d'écho (WebRTC AEC3) : retire du micro le son joué par le PC.</summary>
+    public bool EchoCancellation { get => _echo.Enabled; set => _echo.SetEnabled(value); }
 
     public long OverflowCount { get; private set; }
     public string? ActiveDeviceName { get; private set; }
@@ -122,6 +126,12 @@ internal sealed class AudioOutput : IDisposable
                 if (_buffer == null) return;
             }
 
+            if (_echo.Active && format.SampleRate == 48000 && format.Channels == 1 && format.BitsPerSample == 16)
+            {
+                data = _echo.Process(data, offset, count);
+                offset = 0;
+            }
+
             if (_buffer.BufferedBytes + count > _buffer.BufferLength)
                 OverflowCount++;
             _buffer.AddSamples(data, offset, count);
@@ -139,6 +149,7 @@ internal sealed class AudioOutput : IDisposable
     public void Dispose()
     {
         lock (_gate) StopLocked();
+        try { _echo.Dispose(); } catch { }
         try { _enumerator.Dispose(); } catch { }
     }
 }

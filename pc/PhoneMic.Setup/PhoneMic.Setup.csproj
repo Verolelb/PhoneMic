@@ -9,7 +9,7 @@
     <AssemblyName>PhoneMicSetup</AssemblyName>
     <RootNamespace>PhoneMic.Setup</RootNamespace>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Product>PhoneMic Setup</Product>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\Shared\app.ico</ApplicationIcon>
